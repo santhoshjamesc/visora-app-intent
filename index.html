@@ -3,7 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Opening App...</title>
+<title>Intent Test</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    text-align: center;
+  }
+  button {
+    width: 100%;
+    max-width: 320px;
+    margin: 10px auto;
+    padding: 12px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .secondary {
+    background: #f2f2f2;
+  }
+</style>
 
 <script>
 function getQueryParam(param) {
@@ -11,27 +30,60 @@ function getQueryParam(param) {
   return params.get(param);
 }
 
+function openLink(url) {
+  window.location.href = url;
+}
+
 window.onload = function () {
   const id = getQueryParam("id");
 
-  if (!id) {
-    document.body.innerHTML = "Invalid Link";
-    return;
+  let html = `<h2>Intent Test Page</h2>`;
+
+  if (id) {
+    html += `
+      <p><strong>ID:</strong> ${id}</p>
+      <button onclick="openLink('visora://page?id=${id}')">
+        Open Visora App
+      </button>
+    `;
+  } else {
+    html += `
+      <p>No ID provided (Visora deep link skipped)</p>
+    `;
   }
 
-  // Show ID
-  document.body.innerHTML = "<h3>ID: " + id + "</h3><p>Opening App...</p>";
+  html += `
+    <hr>
 
-  // Open app
-  window.location.href = "visora://page?id=" + id;
+    <h3>Test Intents (No ID Needed)</h3>
 
-  // Fallback
-  setTimeout(() => {
-    document.body.innerHTML += `
-      <p>App not installed?</p>
-      <a href="https://play.google.com/store">Install App</a>
-    `;
-  }, 2000);
+    <button class="secondary" onclick="openLink('fb://facewebmodal/f?href=https://www.facebook.com')">
+      Open Facebook
+    </button>
+
+    <button class="secondary" onclick="openLink('whatsapp://send?text=Hello')">
+      Open WhatsApp
+    </button>
+
+    <button class="secondary" onclick="openLink('instagram://app')">
+      Open Instagram
+    </button>
+  `;
+
+  document.body.innerHTML = html;
+
+  // Auto-open Visora if ID exists
+  if (id) {
+    openLink("visora://page?id=" + id);
+
+    // Fallback
+    setTimeout(() => {
+      document.body.innerHTML += `
+        <p>Visora app not installed?</p>
+        <a href="https://play.google.com/store">Install App</a>
+      `;
+    }, 2000);
+  }
 };
 </script>
 
