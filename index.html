@@ -3,31 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Intent Test</title>
+<title>Opening App...</title>
 
 <style>
   body {
+    margin: 0;
     font-family: Arial, sans-serif;
-    padding: 20px;
-    text-align: center;
+    background: #0b5cff;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
   }
+
+  .card {
+    background: #0a4fd6;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 360px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .logo {
+    width: 120px;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    margin: 10px 0;
+  }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255,255,255,0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
   button {
     width: 100%;
-    max-width: 320px;
-    margin: 10px auto;
     padding: 12px;
+    margin-top: 10px;
     font-size: 16px;
+    border: none;
+    border-radius: 10px;
     cursor: pointer;
   }
+
   .secondary {
-    background: #f2f2f2;
+    background: white;
+    color: #0b5cff;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  a {
+    color: white;
+    text-decoration: underline;
+    display: block;
+    margin-top: 10px;
   }
 </style>
 
 <script>
 function getQueryParam(param) {
-  const params = new URLSearchParams(window.location.search);
-  return params.get(param);
+  return new URLSearchParams(window.location.search).get(param);
 }
 
 function openLink(url) {
@@ -37,57 +89,63 @@ function openLink(url) {
 window.onload = function () {
   const id = getQueryParam("id");
 
-  let html = `<h2>Intent Test Page</h2>`;
+  document.getElementById("idText").innerText =
+    id ? "ID: " + id : "Intent Test Mode";
 
-  if (id) {
-    html += `
-      <p><strong>ID:</strong> ${id}</p>
-      <button onclick="openLink('visora://page?id=${id}')">
-        Open Visora App
-      </button>
-    `;
-  } else {
-    html += `
-      <p>No ID provided (Visora deep link skipped)</p>
-    `;
-  }
-
-  html += `
-    <hr>
-
-    <h3>Test Intents (No ID Needed)</h3>
-
-    <button class="secondary" onclick="openLink('fb://facewebmodal/f?href=https://www.facebook.com')">
-      Open Facebook
-    </button>
-
-    <button class="secondary" onclick="openLink('whatsapp://send?text=Hello')">
-      Open WhatsApp
-    </button>
-
-    <button class="secondary" onclick="openLink('instagram://app')">
-      Open Instagram
-    </button>
-  `;
-
-  document.body.innerHTML = html;
-
-  // Auto-open Visora if ID exists
+  // Auto open Visora if ID exists
   if (id) {
     openLink("visora://page?id=" + id);
 
-    // Fallback
     setTimeout(() => {
-      document.body.innerHTML += `
-        <p>Visora app not installed?</p>
-        <a href="https://play.google.com/store">Install App</a>
-      `;
+      document.getElementById("spinner").classList.add("hidden");
+      document.getElementById("fallback").classList.remove("hidden");
     }, 2000);
+  } else {
+    document.getElementById("spinner").classList.add("hidden");
   }
 };
 </script>
-
 </head>
+
 <body>
+
+<div class="card">
+  <img
+    src="https://rjzfesfhyqvrzjlplqqp.supabase.co/storage/v1/object/public/VizContent/vius%20(1).png"
+    class="logo"
+    alt="Logo"
+  />
+
+  <h2>Opening App…</h2>
+  <p id="idText"></p>
+
+  <div id="spinner" class="spinner"></div>
+
+  <div id="fallback" class="hidden">
+    <p>App not installed?</p>
+    <a href="https://play.google.com/store">Install App</a>
+  </div>
+
+  <hr style="margin:20px 0;border-color:rgba(255,255,255,0.3)">
+
+  <h3>Intent Test Buttons</h3>
+
+  <button class="secondary"
+    onclick="openLink('fb://facewebmodal/f?href=https://www.facebook.com')">
+    Open Facebook
+  </button>
+
+  <button class="secondary"
+    onclick="openLink('whatsapp://send?text=Hello')">
+    Open WhatsApp
+  </button>
+
+  <button class="secondary"
+    onclick="openLink('instagram://user?username=instagram')">
+    Open Instagram
+  </button>
+
+</div>
+
 </body>
 </html>
