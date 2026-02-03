@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opening App...</title>
+
+<script>
+function getQueryParam(param) {
+  const params = new URLSearchParams(window.location.search);
+  return params.get(param);
+}
+
+window.onload = function () {
+  const id = getQueryParam("id");
+
+  if (!id) {
+    document.body.innerHTML = "Invalid Link";
+    return;
+  }
+
+  // Show ID
+  document.body.innerHTML = "<h3>ID: " + id + "</h3><p>Opening App...</p>";
+
+  // Open app
+  window.location.href = "visora://page?id=" + id;
+
+  // Fallback
+  setTimeout(() => {
+    document.body.innerHTML += `
+      <p>App not installed?</p>
+      <a href="https://play.google.com/store">Install App</a>
+    `;
+  }, 2000);
+};
+</script>
+
+</head>
+<body>
+</body>
+</html>
